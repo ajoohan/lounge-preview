@@ -1,0 +1,17 @@
+import{f as L}from"./QuotePaper-D1ZftCFQ.js";function x(e){w("contract",(e==null?void 0:e.sealed)!==!1)}function D(e){w("quote",(e==null?void 0:e.sealed)!==!1)}const E="15mm",A="@page { size: A4; margin: 0; }",P=`@page { size: A4; margin: ${E}; }`,S=`
+html, body { margin: 0; padding: 0; background: white; }
+body.print-contract .csheet__doc { position: static !important; width: auto !important; }
+.pp__sheet { height: 296.5mm !important; }
+.pp__page:last-child .pp__sheet { break-after: auto !important; }
+.cdet .qa--sheet { max-width: none !important; margin: 0 !important; }
+/* 견적서 - 화면의 A4 종이(.qp--a4)를 여백 0 쪽에 그 크기 그대로. 안쪽 56pt 여백·글 크기·줄여 맞춤이 화면과 같다
+   (2026-12-17 한실장 "출력과 화면이 동일해야해" - 예전에는 화면 종이가 내용만큼 늘어 화면 한 장이 인쇄 두 장이었다) */
+body.print-quote .qp.qp--a4 {
+  width: 210mm !important; max-width: none !important; height: 296.5mm !important; aspect-ratio: auto !important;
+  margin: 0 !important; border: 0 !important; box-shadow: none !important;
+}
+/* 한 장에 못 넣는 긴 견적서 - 높이를 풀어 여러 장으로 흐르게(잘리지 않게) */
+body.print-quote .qp.qp--a4.qp--long { height: auto !important; min-height: 296.5mm !important; }
+/* 인쇄 안내 줄은 첫 종이 위쪽 여백에 겹쳐 놓는다(ContractSheet.css, 점검 2026-10-26) - 그 기준 상자 */
+body.print-contract .csheet__doc:has(.pp__sheet) { position: relative !important; }
+`;function w(e,r){var l;const i=e==="contract"?document.querySelector(".csheet__doc"):document.querySelector("#cdet-quote .qp--a4")??document.querySelector(".qp--a4");if(!i){h(e,r);return}const o=document.createElement("iframe");o.setAttribute("aria-hidden","true"),o.tabIndex=-1,Object.assign(o.style,{position:"fixed",left:"-10000px",top:"0",width:"210mm",height:"297mm",border:"0",visibility:"hidden"}),document.body.appendChild(o);const n=o.contentDocument,c=o.contentWindow;if(!n||!c){o.remove(),h(e,r);return}const f=[...document.querySelectorAll('style, link[rel="stylesheet"]')].map(t=>t.outerHTML).join(""),s=i.cloneNode(!0);s.removeAttribute("hidden"),s.removeAttribute("id");const y=!!i.closest(".cdet")?`<div class="cdet">${s.outerHTML}</div>`:s.outerHTML,v=e==="quote"||s.querySelector(".pp__sheet")?A:P,g=`print-${e}${r?"":" print-unsealed"}`;n.open(),n.write(`<!doctype html><html lang="${document.documentElement.lang||"ko"}"><head><meta charset="utf-8">${f}<style>${v}${S}</style></head><body class="${g}">${y}</body></html>`),n.close();let d=!1;const m=()=>{d||(d=!0,window.removeEventListener("focus",a),window.removeEventListener("afterprint",a),o.remove())},a=()=>window.setTimeout(m,1e3),p=t=>new Promise(u=>{t.addEventListener("load",()=>u(),{once:!0}),t.addEventListener("error",()=>u(),{once:!0})}),q=[...n.images].map(t=>t.complete?Promise.resolve():p(t)),b=[...n.querySelectorAll('link[rel="stylesheet"]')].map(t=>t.sheet?Promise.resolve():p(t)),_=((l=n.fonts)==null?void 0:l.ready)??Promise.resolve();Promise.race([Promise.all([...q,...b,_]),new Promise(t=>window.setTimeout(t,3e3))]).then(()=>{const t=n.querySelector(".qp--a4");e==="quote"&&t&&L(t),c.addEventListener("afterprint",a),window.addEventListener("afterprint",a),c.focus(),c.print(),window.addEventListener("focus",a),window.setTimeout(m,10*6e4)})}function h(e,r){const i=`print-${e}`,o=document.body;o.classList.add(i),o.classList.toggle("print-unsealed",!r);const n=()=>{o.classList.remove(i),o.classList.remove("print-unsealed"),window.removeEventListener("afterprint",n)};window.addEventListener("afterprint",n),window.print(),window.setTimeout(n,6e4)}export{x as a,D as p};

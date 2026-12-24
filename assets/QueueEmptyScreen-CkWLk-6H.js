@@ -1,0 +1,1 @@
+import{j as t,b as e}from"./index-BrGCdXu5.js";import{E as o}from"./EmptyState-BfM3dLNq.js";function r(){return t.jsx(o,{title:"지금 검수할 게 없습니다",body:"파트너가 산출물을 제출하면 마감이 급한 순서로 여기에 쌓입니다.",action:t.jsx("button",{type:"button",className:"btn btn--tool",onClick:()=>e("projects"),children:"캠페인 보기"})})}export{r as default};

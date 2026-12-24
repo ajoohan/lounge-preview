@@ -1,0 +1,1 @@
+import{b as e}from"./format-DgKLuQyJ.js";function n(t){return t.trimStart().startsWith("+")?"+"+t.trimStart().slice(1).replace(/[^\d\s-]/g,"").slice(0,24):e(t)}function o(t){const r=String(t??"").replace(/[^0-9]/g,"").replace(/^82(10\d{8})$/,"0$1");return/^010\d{8}$/.test(r)}export{o as i,n as p};

@@ -1,0 +1,1 @@
+function a(o,t){if(t!=="개인")return 0;const r=Math.max(0,Math.floor(o)),n=Math.floor(r*3/1e3)*10;return n<1e3?0:n+Math.floor(n/100)*10}function f(o,t){return t==="개인"&&Math.floor(o)>0&&a(o,t)===0}export{f as i,a as w};

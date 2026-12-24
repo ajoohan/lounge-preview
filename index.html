@@ -38,11 +38,16 @@
       integrity="sha384-2nNKoOPayicGa+aRguOQuiZP+RqQ4G3jalfDeOgftkKD7zBM2gJXTwcFqCZltdv0"
       crossorigin="anonymous"
     />
-    <script type="module" crossorigin src="./assets/index-Bfbc4C6E.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DxJL3_1o.css">
-    <meta name="lounge-build" content="2026-12-22T12:55:59.276Z">
+    <style>
+      .boot { position: fixed; inset: 0; display: grid; place-items: center; opacity: 0; animation: boot-in 0.3s 0.25s forwards; }
+      @keyframes boot-in { to { opacity: 1; } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-BrGCdXu5.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DnZreHeW.css">
+    <meta name="lounge-build" content="2026-12-24T03:57:53.611Z">
 </head>
   <body>
-    <div id="root"></div>
+    <!-- 첫 그림 (2026-12-24) - 코드를 받는 동안 흰 화면 대신 심볼. 금방 열리면 비치지 않게 0.25초 뒤에 나타난다. React 가 그리면 사라진다 -->
+    <div id="root"><div class="boot" role="status" aria-label="Lounge"><svg viewBox="0 0 120 120" width="44" height="44" aria-hidden="true"><defs><linearGradient id="boot-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0189c" /><stop offset="1" stop-color="#2b4fe0" /></linearGradient></defs><g fill="none" stroke="url(#boot-g)" stroke-width="18.36" stroke-linecap="round"><path d="M71.37 22.82 A38.88 38.88 0 0 1 97.88 68.75" /><path d="M86.52 88.44 A38.88 38.88 0 0 1 33.48 88.44" /><path d="M22.12 68.75 A38.88 38.88 0 0 1 48.63 22.82" /></g><circle cx="60" cy="60" r="13.77" fill="url(#boot-g)" /></svg></div></div>
   </body>
 </html>

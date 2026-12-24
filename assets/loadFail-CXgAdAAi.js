@@ -1,0 +1,1 @@
+import{J as e,N as o,aa as r}from"./index-BrGCdXu5.js";function i(n){return n instanceof Error&&n.message===r||typeof navigator<"u"&&navigator.onLine===!1?"net":"server"}function f(n,a="ko"){return e(o,n==="net"?"common.failNet":"common.failServer",void 0,a)}export{i as a,f};
