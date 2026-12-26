@@ -1,1 +1,0 @@
-import{j as r}from"./index-CmL7mmu-.js";function e(){return r.jsx("svg",{className:"btn__icon",viewBox:"0 0 16 16",fill:"none","aria-hidden":"true",children:r.jsx("path",{d:"M8 3.5v9M3.5 8h9",stroke:"currentColor",strokeWidth:"1.6",strokeLinecap:"round"})})}export{e as P};

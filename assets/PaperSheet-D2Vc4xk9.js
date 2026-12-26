@@ -1,0 +1,1 @@
+import{j as e}from"./index-BholWM23.js";function l({label:s,meta:a,stacked:r,children:p}){return e.jsxs("article",{className:`paper${r?" paper--stacked":""}`,children:[e.jsxs("div",{className:"paper__head",children:[e.jsx("span",{className:"micro-label",children:s}),a&&e.jsx("span",{className:"paper__meta",children:a})]}),p]})}export{l as P};
